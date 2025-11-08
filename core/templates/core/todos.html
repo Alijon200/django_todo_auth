@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todolar ro'yxati</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 min-h-screen flex flex-col items-center py-12">
+
+    <!-- Header with Logout -->
+    <div class="w-full max-w-6xl flex justify-end mb-6">
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit"
+                class="px-4 py-2 bg-gray-800 text-white font-semibold rounded-lg hover:bg-gray-700 transition">
+                Log out
+            </button>
+           
+        </form>
+    </div>
+         <h2 class="text-4xl font-extrabold text-white mb-8 drop-shadow-lg">Salom {{user.username}}</h2>
+
+    <h2 class="text-4xl font-extrabold text-white mb-8 drop-shadow-lg">Todolaringiz ro'yxati</h2>
+
+
+    <a href="{% url 'create-todo' %}" 
+       class="mb-10 px-8 py-3 bg-white text-purple-700 font-bold rounded-full shadow-lg hover:shadow-2xl hover:bg-gray-200 transition">
+       Todo qo'shish
+    </a>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-6xl">
+        {% for todo in todos %}
+        <div class="bg-white/90 backdrop-blur-md rounded-2xl shadow-xl p-6 flex flex-col justify-between transform hover:scale-105 transition">
+            <div>
+                <h3 class="text-2xl font-bold text-purple-800 mb-2">{{ todo.title }}</h3>
+                <p class="text-gray-700 mb-4 max-h-28 overflow-y-auto">{{ todo.description }}</p>
+                <p class="text-gray-500 text-sm">{{ todo.created_at }}</p>
+            </div>
+            <div class="flex justify-between mt-4">
+                <a href="{% url 'edit-todo' todo.pk %}" 
+                   class="flex items-center px-4 py-2 bg-yellow-400 text-white rounded-lg hover:bg-yellow-300 transition">
+                    ✏ Edit
+                </a>
+                <form action="{% url 'delete' todo.pk %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" 
+                        class="flex items-center px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-400 transition">
+                        🗑 O'chirish
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% empty %}
+        <p class="col-span-full text-center text-white text-xl font-semibold mt-10">Hozircha todo mavjud emas!</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>

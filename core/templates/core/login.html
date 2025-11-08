@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen">
+
+    <div class="flex flex-col items-center p-10 rounded-3xl bg-gray-800 shadow-xl w-80">
+        <h2 class="text-white text-3xl font-bold mb-6 text-center">Login</h2>
+
+        <form method="post" class="flex flex-col w-full">
+            {% csrf_token %}
+
+            <!-- Global non-field errors -->
+            {% if form.non_field_errors %}
+                <div class="bg-red-500 text-white p-2 rounded mb-4 text-center text-sm">
+                    {% for error in form.non_field_errors %}
+                        {{ error }}
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Username Field -->
+            <div class="flex flex-col w-full p-4 mb-4 bg-gray-900 rounded-xl shadow-inner">
+                <label class="text-gray-300 mb-2 font-medium">Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <p class="text-red-500 text-sm mt-1">{{ form.username.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Password Field -->
+            <div class="flex flex-col w-full p-4 mb-4 bg-gray-900 rounded-xl shadow-inner">
+                <label class="text-gray-300 mb-2 font-medium">Password</label>
+                {{ form.password }}
+                {% if form.password.errors %}
+                    <p class="text-red-500 text-sm mt-1">{{ form.password.errors.0 }}</p>
+                {% endif %}
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit"
+                class="w-full py-3 px-4 bg-white text-gray-900 font-bold rounded-lg hover:bg-gray-300 transition-colors">
+                Login
+            </button>
+
+            <div class="flex items-center justify-center w-full mt-4 mb-4">
+                <span class="text-gray-400">OR</span>
+            </div>
+
+            <a href="{% url 'signup' %}"
+                class="w-full py-3 px-4 bg-gray-700 text-white font-bold rounded-lg hover:bg-gray-600 transition-colors text-center">
+                Sign Up
+            </a>
+
+        </form>
+    </div>
+
+</body>
+</html>
